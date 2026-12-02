@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Borsch's Allroundservice – Strausberg</title>
+<style>
+  :root{
+    --bg:#0c1322; --ink:#131a27; --soft:#f4f7fb; --line:#e4e9f1;
+    --accent:#2f7d4f; --accent-d:#1f6b40; --steel:#2563eb; --amber:#ff8a00; --muted:#5d6678; --good:#17a06a;
+    --radius:16px; --shadow:0 12px 40px rgba(14,22,45,.12);
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.14;letter-spacing:-.02em}
+  .hl{color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;border:none;
+    padding:15px 26px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;
+    transition:transform .15s, box-shadow .15s;box-shadow:0 8px 22px rgba(47,125,79,.33)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(47,125,79,.45)}
+  .btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:none}
+  .btn.steel{background:var(--steel);color:#fff;box-shadow:0 8px 22px rgba(37,99,235,.33)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent);background:rgba(47,125,79,.12);padding:7px 14px;border-radius:999px}
+
+  .lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;overflow:hidden}
+  .lang button{background:transparent;color:#aeb9d2;border:none;padding:7px 13px;font-weight:800;font-size:13px;cursor:pointer}
+  .lang button.on{background:var(--accent);color:#fff}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(12,19,34,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .navin{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:18px;color:#fff}
+  .logo .mark{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:none}
+  .logo .mark svg{width:19px;height:19px;color:#fff}
+  .navlinks{display:flex;gap:26px;margin-left:auto}
+  .navlinks a{color:#c7d0e2;text-decoration:none;font-weight:600;font-size:15px}
+  .navlinks a:hover{color:#fff}
+  .navright{display:flex;align-items:center;gap:12px}
+  nav .btn{padding:10px 18px;font-size:14px}
+  @media(max-width:880px){.navlinks{display:none}.navright .btn{display:none}}
+
+  .hero{position:relative;background:
+    radial-gradient(900px 420px at 85% -5%, rgba(47,125,79,.26), transparent 60%),
+    linear-gradient(180deg,#0c1322,#121c2e);color:#fff;overflow:hidden}
+  .hero .wrap{padding:70px 20px 78px}
+  .hero h1{font-size:clamp(32px,5.4vw,54px);font-weight:900;max-width:17ch}
+  .hero p.lead{font-size:clamp(17px,2.3vw,21px);color:#c3cce0;margin:20px 0 30px;max-width:54ch}
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .hmeta{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;font-size:14.5px;font-weight:600;color:#aeb9d2}
+  .hmeta span{display:flex;align-items:center;gap:8px}
+  .hmeta svg{width:17px;height:17px;color:var(--accent);flex:none}
+
+  section{padding:64px 0}
+  .center{text-align:center}
+  h2.sec{font-size:clamp(26px,4vw,38px);font-weight:900;max-width:24ch}
+  .center h2.sec{margin:0 auto}
+  .sub{color:var(--muted);font-size:17px;max-width:58ch;margin:14px 0 0}
+  .center .sub{margin:14px auto 0}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  .card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);transition:transform .15s}
+  .card:hover{transform:translateY(-3px)}
+  .card .ic{width:52px;height:52px;border-radius:13px;background:var(--soft);display:grid;place-items:center;margin-bottom:16px;border:1px solid var(--line)}
+  .card .ic svg{width:26px;height:26px;color:var(--accent)}
+  .card h3{font-size:18.5px;font-weight:800;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+
+  .why{background:var(--soft)}
+  .why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  @media(max-width:820px){.why-grid{grid-template-columns:1fr}}
+  .why ul{list-style:none;display:grid;gap:16px;margin-top:26px}
+  .why li{display:flex;gap:14px}
+  .why li .chk{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(23,160,106,.12);display:grid;place-items:center}
+  .why li .chk svg{width:18px;height:18px;color:var(--good)}
+  .why li b{display:block;font-size:17px}
+  .why li span{color:var(--muted);font-size:15px}
+  .statbox{background:var(--bg);color:#fff;border-radius:20px;padding:34px;box-shadow:var(--shadow)}
+  .statbox .row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .statbox .row:last-child{border-bottom:none}
+  .statbox .row b{font-size:25px;font-weight:900;color:var(--accent);flex:none}
+  .statbox .row span{color:#c3cce0;align-self:center;text-align:right}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px;counter-reset:s}
+  @media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;padding:26px 22px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;margin-bottom:14px}
+  .step b{display:block;font-size:16.5px;margin-bottom:6px}
+  .step span{color:var(--muted);font-size:14.5px}
+
+  .contact{background:linear-gradient(180deg,#fff,var(--soft))}
+  .cc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+  @media(max-width:820px){.cc{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+  .panel h3{font-size:21px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .panel h3 svg{width:22px;height:22px;color:var(--accent);flex:none}
+  .hours{list-style:none;display:grid;gap:10px}
+  .hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+  .hours li:last-child{border-bottom:none}
+  .hours .closed{color:#b23}
+  .info{display:grid;gap:16px}
+  .info a,.info div{display:flex;gap:13px;align-items:flex-start;color:var(--ink);text-decoration:none;font-size:15.5px}
+  .info .ic{flex:none;width:40px;height:40px;border-radius:11px;background:var(--soft);display:grid;place-items:center;border:1px solid var(--line)}
+  .info .ic svg{width:19px;height:19px;color:var(--accent)}
+  .info b{display:block}
+  .info small{color:var(--muted)}
+  .ctwo{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+
+  .final{background:var(--bg);color:#fff;text-align:center}
+  .final h2{font-size:clamp(24px,3.6vw,34px);font-weight:900;max-width:24ch;margin:0 auto}
+  .final p{color:#c3cce0;margin:14px auto 26px;max-width:48ch;font-size:17px}
+  .final .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+  footer{background:#0a0f18;color:#8893a8;padding:34px 0;font-size:14px}
+  .footin{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  .footin .logo{font-size:16px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap navin">
+    <div class="logo">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6.6 6.6a2 2 0 1 0 2.8 2.8l6.6-6.6a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.6-.6-2.1 2.5-2.7Z"/></svg></span>
+      <span id="brandNav">Handwerk &amp; Gebäudeservice</span>
+    </div>
+    <div class="navlinks">
+      <a href="#leistungen" data-en="Services">Leistungen</a>
+      <a href="#warum" data-en="Why us">Warum wir</a>
+      <a href="#kontakt" data-en="Contact">Kontakt</a>
+    </div>
+    <div class="navright">
+      <div class="lang"><button data-lang="de" class="on">DE</button><button data-lang="en">EN</button></div>
+      <a href="#kontakt" class="btn" data-en="Request a quote">Angebot anfragen</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow" data-en="★ Trades & building services · Strausberg">★ Handwerk &amp; Haustechnik · Strausberg</span>
+    <h1 data-en='Reliable trades &amp; building services in <span class="hl">Strausberg</span>.'>Zuverlässiges Handwerk &amp; Gebäudeservice in <span class="hl">Strausberg</span>.</h1>
+    <p class="lead" data-en="Metalwork, caretaker service, assembly, antenna & satellite, ventilation cleaning and building protection – one reliable partner for your property, done properly and on time.">Metallbau, Hausmeisterservice, Montage, Antennen- &amp; Sat-Technik, Lüftungsreinigung und Bautenschutz – ein zuverlässiger Partner für Ihr Objekt, sauber und termintreu erledigt.</p>
+    <div class="cta-row">
+      <a href="#kontakt" class="btn" data-en="Request a free quote">Kostenloses Angebot</a>
+      <a href="#" class="btn line" id="heroCall" data-en="Call now">Jetzt anrufen</a>
+    </div>
+    <div class="hmeta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="Master quality">Meisterqualität</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="Fair fixed prices">Faire Festpreise</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="On time & reliable">Termintreu &amp; zuverlässig</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="From the region">Aus der Region</span></span>
+    </div>
+  </div>
+</header>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-en="Our services">Unsere Leistungen</span>
+      <h2 class="sec" style="margin-top:14px" data-en="Everything for house, yard & property">Alles für Haus, Hof &amp; Gewerbe</h2>
+      <p class="sub" data-en="From metalwork to building protection – we handle it reliably and cleanly.">Vom Metallbau bis zum Bautenschutz – wir erledigen es zuverlässig und sauber.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6.6 6.6a2 2 0 1 0 2.8 2.8l6.6-6.6a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.6-.6-2.1 2.5-2.7Z"/></svg></div><h3 data-en="Metalwork & locksmithing">Metallbau &amp; Schlosserei</h3><p data-en="Gates, railings, fences and steel structures – custom-made and sturdy.">Tore, Geländer, Zäune und Stahlkonstruktionen – individuell gefertigt und stabil.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-6h6v6"/></svg></div><h3 data-en="Caretaker & building service">Hausmeister- &amp; Gebäudeservice</h3><p data-en="Property maintenance, winter service and small repairs – all year round.">Grundstückspflege, Winterdienst und Kleinreparaturen – das ganze Jahr über.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-en="Assembly & all-round service">Montage &amp; Allround-Service</h3><p data-en="Furniture, repairs and moving help – an extra pair of skilled hands.">Möbelmontage, Reparaturen und Umzugshilfe – ein helfendes Fachhandwerker-Paar.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8M12 12 5 5M12 12l7-7M8 2h8"/><circle cx="12" cy="20" r="1.5"/></svg></div><h3 data-en="Antenna, satellite & cable">Antennen-, Sat- &amp; Kabeltechnik</h3><p data-en="Installation and reception – clear picture and sound, properly set up.">Installation und Empfang – klares Bild und Ton, fachgerecht eingerichtet.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0M4 12a8 8 0 0 0 16 0M12 4v16"/></svg></div><h3 data-en="Ventilation cleaning">Lüftungs- &amp; Anlagenreinigung</h3><p data-en="Hygienic cleaning of ventilation systems – for healthy indoor air.">Hygienische Reinigung von Lüftungsanlagen – für gesunde Raumluft.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 data-en="Wood & building protection">Holz- &amp; Bautenschutz</h3><p data-en="Renovation and moisture protection – we keep your building sound.">Sanierung und Feuchteschutz – wir halten Ihr Gebäude in Schuss.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="warum">
+  <div class="wrap">
+    <div class="why-grid">
+      <div>
+        <span class="eyebrow" data-en="Why us">Warum wir</span>
+        <h2 class="sec" style="margin-top:14px" data-en="Your reliable tradesman in Strausberg">Ihr zuverlässiger Handwerker in Strausberg</h2>
+        <ul>
+          <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-en="One partner, many trades">Ein Partner, viele Gewerke</b><span data-en="You don't have to coordinate several firms – we handle it.">Sie müssen nicht mehrere Firmen koordinieren – wir übernehmen das.</span></div></li>
+          <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-en="Fair fixed prices">Faire Festpreise</b><span data-en="A clear quote up front – no surprises on the bill.">Klarer Kostenvoranschlag vorab – keine Überraschungen auf der Rechnung.</span></div></li>
+          <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-en="On time & clean">Termintreu &amp; sauber</b><span data-en="We come when agreed and leave the site tidy.">Wir kommen wie vereinbart und hinterlassen alles ordentlich.</span></div></li>
+          <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-en="Local & personal">Regional &amp; persönlich</b><span data-en="A fixed contact from Strausberg who knows your property.">Ein fester Ansprechpartner aus Strausberg, der Ihr Objekt kennt.</span></div></li>
+        </ul>
+      </div>
+      <div class="statbox">
+        <div class="row"><b>6</b><span data-en="trades from one hand">Gewerke aus einer Hand</span></div>
+        <div class="row"><b data-en="Fixed">Fest</b><span data-en="prices, quoted in advance">kalkuliert &amp; vorab im Angebot</span></div>
+        <div class="row"><b data-en="Fast">Schnell</b><span data-en="appointments in the region">Termine in der Region</span></div>
+        <div class="row"><b>100%</b><span data-en="focus on satisfaction">Fokus auf Zufriedenheit</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-en="How it works">So läuft es ab</span>
+      <h2 class="sec" style="margin-top:14px" data-en="In four steps to a job well done">In vier Schritten zum fertigen Auftrag</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><b data-en="Enquiry">Anfrage</b><span data-en="You tell us what needs doing – by phone or online.">Sie sagen uns, was zu tun ist – telefonisch oder online.</span></div>
+      <div class="step"><b data-en="Free quote">Kostenloses Angebot</b><span data-en="We assess it and give you a clear fixed price.">Wir schauen es uns an und nennen einen klaren Festpreis.</span></div>
+      <div class="step"><b data-en="Execution">Ausführung</b><span data-en="We carry out the work cleanly and on schedule.">Wir führen die Arbeit sauber und termintreu aus.</span></div>
+      <div class="step"><b data-en="Satisfaction">Zufriedenheit</b><span data-en="You check the result – only then are we done.">Sie prüfen das Ergebnis – erst dann sind wir fertig.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-en="Contact & opening hours">Kontakt &amp; Öffnungszeiten</span>
+      <h2 class="sec" style="margin-top:14px" data-en="Get your free quote now">Jetzt kostenloses Angebot sichern</h2>
+      <p class="sub" data-en="Call us or send a short message – we'll get back to you quickly.">Rufen Sie an oder schreiben Sie kurz – wir melden uns schnell zurück.</p>
+    </div>
+    <div class="cc">
+      <div class="panel">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span data-en="Opening hours">Öffnungszeiten</span></h3>
+        <ul class="hours">
+          <li><b data-en="Monday">Montag</b><span>07:00 – 17:00</span></li>
+          <li><b data-en="Tuesday">Dienstag</b><span>07:00 – 17:00</span></li>
+          <li><b data-en="Wednesday">Mittwoch</b><span>07:00 – 17:00</span></li>
+          <li><b data-en="Thursday">Donnerstag</b><span>07:00 – 17:00</span></li>
+          <li><b data-en="Friday">Freitag</b><span>07:00 – 15:00</span></li>
+          <li><b data-en="Saturday">Samstag</b><span class="closed" data-en="By appointment">Nach Vereinbarung</span></li>
+          <li><b data-en="Sunday">Sonntag</b><span class="closed" data-en="Closed">Geschlossen</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span data-en="How to reach us">So erreichen Sie uns</span></h3>
+        <div class="info">
+          <a href="#" id="infoCall"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></span><span><b id="telText" data-en="Enter phone">Telefon eintragen</b><small data-en="Reachable Mon–Fri">Mo–Fr erreichbar</small></span></a>
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b id="addrText" data-en="Enter address">Adresse eintragen</b><small>15344 Strausberg</small></span></div>
+          <a href="#" id="infoMail"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b id="mailText" data-en="Enter e-mail">E-Mail eintragen</b><small data-en="Reply usually same day">Antwort meist am selben Tag</small></span></a>
+        </div>
+        <div class="ctwo">
+          <a href="#" class="btn" id="callBtn2" data-en="Call now">Jetzt anrufen</a>
+          <a href="#" class="btn steel" id="mailBtn2" data-en="Write an e-mail">E-Mail schreiben</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="One call – and your to-do list gets shorter">Ein Anruf – und Ihre To-do-Liste wird kürzer</h2>
+    <p data-en="Master quality, fair prices and reliable work for your property in Strausberg.">Meisterqualität, faire Preise und zuverlässige Arbeit für Ihr Objekt in Strausberg.</p>
+    <div class="cta-row">
+      <a href="#" class="btn" id="finalCall" data-en="Request a quote">Angebot anfragen</a>
+      <a href="#leistungen" class="btn line" data-en="View services">Leistungen ansehen</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footin">
+    <div class="logo"><span class="mark" style="width:28px;height:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6.6 6.6a2 2 0 1 0 2.8 2.8l6.6-6.6a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.6-.6-2.1 2.5-2.7Z"/></svg></span><span id="brandFoot">Handwerk &amp; Gebäudeservice</span></div>
+    <div><span id="footLine" data-en="Trades & building services · Strausberg & surroundings">Handwerk &amp; Gebäudeservice · Strausberg &amp; Umgebung</span></div>
+  </div>
+</footer>
+
+<script>
+  /* ===== Echte Betriebsdaten (aus Lead-Liste) – Buttons mit echten Nummern/E-Mails ===== */
+  const FOOTER = "Handwerk & Gebäudeservice · Strausberg & Umgebung";
+  const BUSINESSES = [
+    {"name": "Borsch's Allroundservice", "phone": "+49 3341 214902", "email": "", "address": "Gartengasse 8, 15344 Strausberg"}
+  ];
+  (function(){
+    const set=(id,v)=>{const e=document.getElementById(id); if(e!=null) e.textContent=v;};
+    set('footLine',FOOTER);
+    function applyBiz(b){
+      set('brandNav',b.name); set('brandFoot',b.name);
+      set('telText', b.phone || '—');
+      set('addrText', b.address || '');
+      const tel=b.phone?"tel:"+b.phone.replace(/\s/g,''):"#";
+      ['heroCall','callBtn2','finalCall','infoCall'].forEach(id=>{const e=document.getElementById(id); if(e) e.href=tel;});
+      const mailBtn=document.getElementById('mailBtn2');
+      const infoMail=document.getElementById('infoMail');
+      if(b.email){
+        set('mailText', b.email);
+        const mail="mailto:"+b.email;
+        if(mailBtn){mailBtn.style.display=''; mailBtn.href=mail;}
+        if(infoMail){infoMail.href=mail;}
+      } else {
+        set('mailText', 'E-Mail wird für Sie eingerichtet');
+        if(mailBtn){mailBtn.style.display='none';}
+        if(infoMail){infoMail.removeAttribute('href');}
+      }
+    }
+    const pick=document.getElementById('bizPick');
+    if(pick){
+      BUSINESSES.forEach((b,i)=>{const o=document.createElement('option');o.value=i;o.textContent=b.name;pick.appendChild(o);});
+      pick.addEventListener('change',()=>applyBiz(BUSINESSES[pick.value]));
+    }
+    applyBiz(BUSINESSES[0]);
+  })();
+
+  /* ===== DE / EN toggle (German default) ===== */
+  (function(){
+    const nodes=document.querySelectorAll('[data-en]');
+    nodes.forEach(n=>{n.dataset.de=n.innerHTML;});
+    const buttons=document.querySelectorAll('.lang button');
+    function apply(lang){
+      nodes.forEach(n=>{n.innerHTML=(lang==='en')?n.dataset.en:n.dataset.de;});
+      document.documentElement.lang=lang;
+      buttons.forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+    }
+    buttons.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.lang)));
+    apply('de');
+  })();
+</script>
+</body>
+</html>
