@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Online bestellen · ADword Marketing</title>
+<style>
+  :root{
+    --navy:#0d2a4a; --navy2:#15467f; --blue:#2f81f7; --gold:#d9a441; --gold-d:#b9831f;
+    --ink:#16222e; --muted:#5a6a7a; --soft:#f4f7fb; --line:#e2e8f0; --paper:#fff;
+    --radius:16px; --shadow:0 12px 40px rgba(13,42,74,.1);
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--soft);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  header{background:linear-gradient(110deg,var(--navy),var(--navy2));color:#fff;padding:40px 0 46px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800}
+  .brand .dot{color:var(--gold)}
+  h1{font-size:clamp(26px,4.5vw,38px);font-weight:800;margin:22px 0 8px;letter-spacing:-.5px}
+  header p{color:#cfe0f5;font-size:16px;max-width:52ch}
+
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:-30px auto 0;position:relative;z-index:2}
+  @media(max-width:820px){.products{grid-template-columns:1fr}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card .tag{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold-d)}
+  .card h3{font-size:20px;font-weight:800;margin:8px 0 6px;color:var(--navy)}
+  .card .desc{color:var(--muted);font-size:14px;flex:1}
+  .card .price{font-size:28px;font-weight:800;color:var(--navy);margin:16px 0 4px}
+  .card .price small{font-size:13px;font-weight:600;color:var(--muted)}
+  .card .per{font-size:12px;color:var(--muted);margin-bottom:16px}
+  .btn{display:block;text-align:center;background:var(--gold);color:#241700;border:none;padding:14px;border-radius:11px;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;transition:.15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(217,164,65,.4)}
+  .btn.blue{background:var(--blue);color:#fff}
+
+  .trust{max-width:1000px;margin:26px auto 0;padding:0 20px;color:var(--muted);font-size:13.5px;text-align:center}
+
+  /* order form */
+  .order{background:#fff;border-top:1px solid var(--line);margin-top:44px;padding:48px 0}
+  .order h2{font-size:24px;font-weight:800;color:var(--navy);text-align:center}
+  .order .sub{color:var(--muted);text-align:center;margin:8px 0 26px}
+  form{max-width:620px;margin:0 auto;display:grid;gap:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  label{font-size:13px;font-weight:700;color:var(--ink);display:block;margin-bottom:5px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+  textarea{min-height:90px;resize:vertical}
+  .submit{background:var(--navy);color:#fff;border:none;padding:15px;border-radius:11px;font-weight:800;font-size:16px;cursor:pointer;transition:.15s}
+  .submit:hover{background:var(--navy2)}
+  .note{font-size:12.5px;color:var(--muted);text-align:center}
+  .ok{display:none;background:#e7f7ee;border:1px solid #a7e0c0;color:#15663f;border-radius:12px;padding:18px;text-align:center;font-weight:600}
+
+  footer{background:var(--navy);color:#9fc0e6;font-size:13px;padding:22px 0;margin-top:0}
+  .footin{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">ADword<span class="dot">.</span>Marketing</div>
+    <h1>Online bestellen</h1>
+    <p>Wählen Sie Ihr Paket und senden Sie Ihre Bestellung mit einem Klick. Die Rechnung erhalten Sie anschließend bequem per E-Mail.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="products">
+    <div class="card">
+      <span class="tag">Einmalig</span>
+      <h3>Website</h3>
+      <p class="desc">Moderne, mobil-optimierte Website mit Ihren Leistungen &amp; Kontakt. Individuell für Ihren Betrieb.</p>
+      <div class="price">1.999,– €</div>
+      <div class="per">einmalig</div>
+      <button class="btn" data-produkt="Website (einmalig 1.999 €)">Jetzt bestellen</button>
+    </div>
+    <div class="card">
+      <span class="tag">Monatlich</span>
+      <h3>Webpflege &amp; Wartung</h3>
+      <p class="desc">Hosting, Updates, Sicherheit und kleine Änderungen – damit Ihre Website immer läuft.</p>
+      <div class="price">29,– € <small>/ Monat</small></div>
+      <div class="per">monatlich kündbar</div>
+      <button class="btn blue" data-produkt="Webpflege & Wartung (29 €/Monat)">Abonnieren</button>
+    </div>
+    <div class="card">
+      <span class="tag">Monatlich</span>
+      <h3>Google-Ads</h3>
+      <p class="desc">Einrichtung &amp; Betreuung Ihrer Anzeigen, damit neue Kunden Sie online finden.</p>
+      <div class="price">70,– € <small>/ Monat</small></div>
+      <div class="per">monatlich kündbar</div>
+      <button class="btn blue" data-produkt="Google-Ads (70 €/Monat)">Abonnieren</button>
+    </div>
+  </div>
+</div>
+
+<p class="trust">Kein Risiko: Erst sehen, dann entscheiden. Die Rechnung erfolgt separat per E-Mail – keine Online-Zahlung nötig.</p>
+
+<!-- ORDER FORM -->
+<section class="order" id="bestellen">
+  <div class="wrap">
+    <h2>Ihre Bestellung</h2>
+    <p class="sub">Formular ausfüllen und absenden – wir melden uns zur Bestätigung.</p>
+    <div class="ok" id="ok">✅ Vielen Dank! Ihre Bestellung ist bei uns eingegangen – wir melden uns in Kürze.</div>
+    <form id="orderForm">
+      <div>
+        <label>Gewünschtes Paket</label>
+        <select name="Paket" id="paket" required>
+          <option value="Website (einmalig 1.999 €)">Website – einmalig 1.999 €</option>
+          <option value="Webpflege & Wartung (29 €/Monat)">Webpflege &amp; Wartung – 29 €/Monat</option>
+          <option value="Google-Ads (70 €/Monat)">Google-Ads – 70 €/Monat</option>
+        </select>
+      </div>
+      <div class="row">
+        <div><label>Name</label><input name="Name" required></div>
+        <div><label>Firma</label><input name="Firma"></div>
+      </div>
+      <div class="row">
+        <div><label>E-Mail</label><input type="email" name="E-Mail" required></div>
+        <div><label>Telefon</label><input name="Telefon"></div>
+      </div>
+      <div><label>Nachricht (optional)</label><textarea name="Nachricht" placeholder="Wünsche, Fragen, Domain …"></textarea></div>
+      <button type="submit" class="submit">Bestellung absenden</button>
+      <p class="note">Mit dem Absenden senden Sie eine unverbindliche Bestellanfrage. Die Rechnung erhalten Sie separat per E-Mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footin">
+    <span>© 2026 <b>ADword Marketing</b> · Strausberg</span>
+    <span>Technik-Partner: <b>AR Swift</b></span>
+  </div>
+</footer>
+
+<script>
+  /* === EINSTELLUNG: E-Mail, an die Bestellungen gehen === */
+  const ORDER_EMAIL = "adnan@arswift.com";
+
+  // Produkt-Buttons -> Formular vorauswählen + hinscrollen
+  document.querySelectorAll('[data-produkt]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const p=b.getAttribute('data-produkt');
+      const sel=document.getElementById('paket');
+      for(const o of sel.options){ if(o.value===p){ o.selected=true; break; } }
+      document.getElementById('bestellen').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // Absenden via FormSubmit (kein Backend nötig; erste Bestellung aktiviert die Adresse einmalig)
+  const form=document.getElementById('orderForm');
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const data=new FormData(form);
+    data.append('_subject','Neue Bestellung – ADword Marketing');
+    data.append('_template','table');
+    try{
+      const res=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(ORDER_EMAIL),{
+        method:'POST', headers:{'Accept':'application/json'}, body:data
+      });
+      if(res.ok){ form.style.display='none'; document.getElementById('ok').style.display='block'; }
+      else { window.location.href=buildMailto(data); }
+    }catch(err){ window.location.href=buildMailto(data); }
+  });
+  function buildMailto(data){
+    const body=[...data.entries()].filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('%0D%0A');
+    return 'mailto:'+ORDER_EMAIL+'?subject=Neue%20Bestellung%20ADword&body='+encodeURIComponent(body).replace(/%2520/g,'%20');
+  }
+</script>
+</body>
+</html>
+
