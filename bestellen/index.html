@@ -105,7 +105,7 @@
   <div class="wrap">
     <h2>Ihre Bestellung</h2>
     <p class="sub">Formular ausfüllen und absenden – wir melden uns zur Bestätigung.</p>
-    <div class="ok" id="ok">✅ Fast fertig! Ihr E-Mail-Programm öffnet sich mit Ihrer Bestellung – bitte nur noch auf „Senden" klicken. Wir melden uns dann in Kürze.</div>
+    <div class="ok" id="ok">✅ Vielen Dank! Ihre Bestellung ist bei uns eingegangen – wir melden uns in Kürze zur Bestätigung.</div>
     <form id="orderForm">
       <div>
         <label>Gewünschtes Paket</label>
@@ -151,16 +151,26 @@
     });
   });
 
-  // Absenden per E-Mail (kein Backend, keine Anmeldung, kein Server nötig)
+  // Absenden direkt auf der Seite (FormSubmit – kein mailto, kein Backend)
   const form=document.getElementById('orderForm');
-  form.addEventListener('submit',e=>{
+  const btn=form.querySelector('.submit');
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
+    const old=btn.textContent; btn.textContent='Wird gesendet …'; btn.disabled=true;
     const data=new FormData(form);
-    const lines=[...data.entries()].map(([k,v])=>k+': '+v);
-    const subject='Neue Bestellung – '+(data.get('Paket')||'ADword Marketing');
-    const body=lines.join('\n');
-    window.location.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    setTimeout(()=>{ form.style.display='none'; document.getElementById('ok').style.display='block'; }, 500);
+    data.append('_subject','Neue Bestellung – ADword Marketing');
+    data.append('_template','table');
+    data.append('_captcha','false');
+    try{
+      const res=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(ORDER_EMAIL),{
+        method:'POST', headers:{'Accept':'application/json'}, body:data
+      });
+      if(res.ok){ form.style.display='none'; document.getElementById('ok').style.display='block'; }
+      else { throw new Error('bad'); }
+    }catch(err){
+      btn.textContent=old; btn.disabled=false;
+      alert('Senden momentan nicht möglich. Bitte kurz später erneut versuchen oder E-Mail an '+ORDER_EMAIL);
+    }
   });
 </script>
 </body>
